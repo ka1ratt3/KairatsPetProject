@@ -1,16 +1,21 @@
 {% extends 'base.html' %}
 
-{%block content%}
-<div class="card" style="width: 18rem;">
-  {% if post.image%}
-  <img src="{{post.image.url}}" class="card-img-top" alt="...">
-  {% else %}
-  <img src="/static/placeholder.webp" class="card-img-top" alt="">
-  {% endif %}
-  <div class="card-body">
-    <h5 class="card-title">{{post.title}}</h5>
-    <p class="card-text">{{post.content}}</p>
-    <a href="#" class="btn btn-primary">Go to post</a>
+{% block content %}
+<div class="container py-4">
+  <div class="card">
+    {% if post.image %}
+      <img src="{{ post.image.url }}" class="card-img-top" alt="{{ post.title }}">
+    {% else %}
+      <img src="/static/placeholder.webp" class="card-img-top" alt="">
+    {% endif %}
+    <div class="card-body">
+      <h5 class="card-title">{{ post.title }}</h5>
+      <p class="card-text">{{ post.content }}</p>
+
+      <a href="{% url 'post_edit' post.id %}" class="btn btn-primary me-2">Редактировать</a>
+      <a href="{% url 'post_delete' post.id %}" class="btn btn-danger">Удалить</a>
+      <a href="{% url 'post_list' %}" class="btn btn-link">Назад к списку</a>
+    </div>
   </div>
 </div>
-{%endblock%}
+{% endblock %}

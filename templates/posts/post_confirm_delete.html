@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-4">
+  <h2 class="mb-4">Удалить пост</h2>
+
+  <div class="alert alert-danger">
+    Вы уверены, что хотите удалить пост <strong>"{{ post.title }}"</strong>?
+    Это действие нельзя отменить.
+  </div>
+
+  <form method="post" action="">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Да, удалить</button>
+    <a href="{% url 'post_detail' post.id %}" class="btn btn-secondary ms-2">Отмена</a>
+  </form>
+</div>
+{% endblock %}
+

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-4">
+  <h2 class="mb-4">Создать пост</h2>
+  <form action="" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="mb-3">
+      <label for="id_title" class="form-label">Title</label>
+      <input type="text" id="id_title" name="title" class="form-control">
+    </div>
+
+    <div class="mb-3">
+      <label for="id_content" class="form-label">Content</label>
+      <textarea id="id_content" name="content" class="form-control" rows="4"></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label for="id_image" class="form-label">Image</label>
+      <input type="file" id="id_image" name="image" class="form-control">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create Post</button>
+  </form>
+</div>
+{% endblock %}
